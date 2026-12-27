@@ -1,0 +1,52 @@
+{
+  "name": "brewpoints-backend",
+  "version": "1.0.0",
+  "description": "BrewPoints Coffee Shop Gift Cards — MedusaJS v2 Backend & Admin Extensions",
+  "private": true,
+  "scripts": {
+    "db:start": "node ./scripts/start-db.mjs",
+    "db:migrate": "medusa db:migrate",
+    "db:generate": "medusa db:generate giftCardEligibility",
+    "seed": "medusa exec ./src/scripts/seed.ts",
+    "reset": "medusa exec ./src/scripts/reset.ts",
+    "build": "medusa build",
+    "dev": "medusa develop",
+    "start": "medusa start",
+    "test:unit": "jest --config jest.config.js --runInBand --forceExit",
+    "test:integration": "node ./scripts/run-integration-tests.mjs",
+    "test:e2e": "node ./scripts/with-db.mjs \"node ./scripts/verify-e2e.mjs\""
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.18.0",
+    "@medusajs/cli": "2.18.0",
+    "@medusajs/framework": "2.18.0",
+    "@medusajs/js-sdk": "2.18.0",
+    "@medusajs/loyalty-plugin": "2.18.0",
+    "@medusajs/medusa": "2.18.0",
+    "@medusajs/ui": "4.2.0",
+    "brewpoints-coffee-shop-gift-cards": "file:..",
+    "pg": "^8.13.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.18.0",
+    "@swc/core": "^1.10.1",
+    "@swc/jest": "^0.2.37",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "embedded-postgres": "19.0.0-beta.20",
+    "jest": "^29.7.0",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.14"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

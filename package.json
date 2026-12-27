@@ -1,0 +1,19 @@
+{
+  "name": "brewpoints-coffee-shop-gift-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BrewPoints — Coffee Shop Gift Cards built with MedusaJS v2, @medusajs/loyalty-plugin, embedded PostgreSQL, and Next.js.",
+  "scripts": {
+    "db:start": "npm --prefix backend run db:start",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "seed": "npm --prefix backend run seed",
+    "reset": "npm --prefix backend run reset",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:storefront": "npm --prefix storefront run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:storefront": "npm --prefix storefront run build",
+    "test": "npm --prefix backend run test:unit",
+    "test:integration": "npm --prefix backend run test:integration",
+    "test:e2e": "npm --prefix backend run test:e2e"
+  }
+}
