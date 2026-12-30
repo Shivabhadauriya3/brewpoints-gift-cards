@@ -47,9 +47,14 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     res.write(": heartbeat\n\n")
   }, 15000)
 
-  req.on("close", () => {
+  // Use `res.on("close")` (not `req.on("close")`): in Node 18/22+, `req` emits
+  // "close" immediately after the GET headers are consumed, which would end
+  // the SSE stream right away and force the storefront into polling fallback.
+  res.on("close", () => {
     clearInterval(heartbeat)
     unsubscribe()
-    res.end()
+    if (!res.writableEnded) {
+      res.end()
+    }
   })
 }
